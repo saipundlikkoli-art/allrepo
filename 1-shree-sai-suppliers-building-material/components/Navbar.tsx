@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { site, nav } from "@/lib/site";
+import { onlyHome } from "@/lib/preview";
 import { PhoneIcon, WhatsAppIcon } from "./Icons";
 import EnquiryButton from "./EnquiryButton";
 
@@ -35,8 +36,11 @@ export default function Navbar() {
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex" aria-label="Main">
           {nav.map((n) => {
             const active = path === n.href;
+            const locked = onlyHome && n.href !== "/";
+            const cls = `px-3 py-2 text-sm font-semibold uppercase tracking-wide xl:px-4 ${active ? "text-accent" : locked ? "cursor-default text-white/40" : "text-white/80 transition-colors hover:text-white"}`;
+            if (locked) return <span key={n.href} className={cls} aria-disabled="true">{n.label}</span>;
             return (
-              <Link key={n.href} href={n.href} className={`px-3 py-2 text-sm font-semibold uppercase tracking-wide transition-colors xl:px-4 ${active ? "text-accent" : "text-white/80 hover:text-white"}`}>
+              <Link key={n.href} href={n.href} className={cls}>
                 {n.label}
               </Link>
             );
@@ -60,11 +64,15 @@ export default function Navbar() {
         {open && (
           <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden border-t border-white/10 bg-[#071833] lg:hidden">
             <ul className="mx-auto max-w-6xl space-y-1 px-4 py-3 text-center">
-              {nav.map((n, i) => (
-                <motion.li key={n.href} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
-                  <Link href={n.href} className={`block px-3 py-3 font-semibold uppercase tracking-wide ${path === n.href ? "text-accent" : "text-white"}`}>{n.label}</Link>
-                </motion.li>
-              ))}
+              {nav.map((n, i) => {
+                const locked = onlyHome && n.href !== "/";
+                const cls = `block px-3 py-3 font-semibold uppercase tracking-wide ${path === n.href ? "text-accent" : locked ? "cursor-default text-white/40" : "text-white"}`;
+                return (
+                  <motion.li key={n.href} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
+                    {locked ? <span className={cls} aria-disabled="true">{n.label}</span> : <Link href={n.href} className={cls}>{n.label}</Link>}
+                  </motion.li>
+                );
+              })}
             </ul>
             <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 pb-4">
               <a href={`tel:+91${c.phones[0].number}`} className="flex items-center justify-center gap-2 border border-white/30 py-3 font-semibold text-white"><PhoneIcon className="h-4 w-4" /> Call</a>

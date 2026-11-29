@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site, nav } from "@/lib/site";
+import { onlyHome } from "@/lib/preview";
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
 import EnquiryButton from "./EnquiryButton";
 
@@ -28,7 +29,7 @@ export default function Footer() {
         </div>
         <div className="lg:col-span-2">
           <p className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-accent">Pages</p>
-          <ul className="space-y-2">{nav.map((n) => <li key={n.href}><Link className="uppercase tracking-wide hover:text-accent" href={n.href}>{n.label}</Link></li>)}</ul>
+          <ul className="space-y-2">{nav.map((n) => <li key={n.href}>{onlyHome && n.href !== "/" ? <span className="cursor-default uppercase tracking-wide text-white/40">{n.label}</span> : <Link className="uppercase tracking-wide hover:text-accent" href={n.href}>{n.label}</Link>}</li>)}</ul>
         </div>
         <div className="lg:col-span-3">
           <p className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-accent">{site.list.title}</p>
@@ -47,7 +48,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-4 py-4 pb-28 text-center text-xs md:flex-row md:justify-between md:pb-4 md:text-left">
           <p>© {new Date().getFullYear()} {c.name}</p>
-          <p className="flex gap-4"><Link className="hover:text-accent" href="/terms-and-conditions">Terms</Link><Link className="hover:text-accent" href="/privacy-policy">Privacy</Link></p>
+          <p className="flex gap-4">{onlyHome ? <><span className="cursor-default text-white/40">Terms</span><span className="cursor-default text-white/40">Privacy</span></> : <><Link className="hover:text-accent" href="/terms-and-conditions">Terms</Link><Link className="hover:text-accent" href="/privacy-policy">Privacy</Link></>}</p>
         </div>
       </div>
     </footer>

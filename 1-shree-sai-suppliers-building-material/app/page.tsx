@@ -7,6 +7,7 @@ import CardGrid from "@/components/CardGrid";
 import { Reveal } from "@/components/Motion";
 import EnquiryButton from "@/components/EnquiryButton";
 import { PinIcon } from "@/components/Icons";
+import { onlyHome } from "@/lib/preview";
 
 export default function Home() {
   return (
@@ -29,7 +30,7 @@ export default function Home() {
             <h2 className="mt-2 text-3xl font-black uppercase text-primary md:text-4xl">About {site.contact.name}</h2>
             <div className="mt-4 space-y-3 text-lg text-slate-700">{site.about.map((t) => <p key={t}>{t}</p>)}</div>
             <p className="mt-5 flex items-start gap-2 font-bold text-primary"><PinIcon className="mt-1 h-5 w-5 shrink-0" />{site.area}</p>
-            <Link href="/about-us" className="mt-6 inline-block bg-primary px-5 py-2 font-bold uppercase tracking-wide text-white">Read more</Link>
+            {onlyHome ? <span className="mt-6 inline-block cursor-default bg-primary/40 px-5 py-2 font-bold uppercase tracking-wide text-white">Read more</span> : <Link href="/about-us" className="mt-6 inline-block bg-primary px-5 py-2 font-bold uppercase tracking-wide text-white">Read more</Link>}
           </Reveal>
         </div>
       </section>
