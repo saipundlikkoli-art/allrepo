@@ -1,0 +1,80 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { site, nav } from "@/lib/site";
+import { PhoneIcon, WhatsAppIcon } from "./Icons";
+import EnquiryButton from "./EnquiryButton";
+
+export default function Navbar() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const f = () => setScrolled(window.scrollY > 12);
+    f();
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  useEffect(() => setOpen(false), [path]);
+  const c = site.contact;
+  const { scrollYProgress } = useScroll();
+  const sx = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  return (
+    <motion.header initial={{ y: -64, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: "easeOut" }}
+      className={`sticky top-0 z-40 border-b transition-all duration-300 ${scrolled ? "border-slate-200 bg-white/90 shadow-md backdrop-blur-md" : "border-transparent bg-white"}`}>
+      <div className={`mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 transition-all duration-300 ${scrolled ? "py-2" : "py-3.5"}`}>
+        <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl sm:h-11 sm:w-11 bg-primary font-head text-lg font-black text-accent">{site.mark}</span>
+          <span className="min-w-0 leading-tight">
+            <span className="block font-head text-[15px] font-extrabold text-primary sm:text-lg">{c.name}</span>
+            <span className="hidden text-xs font-medium text-slate-500 sm:block">{site.short}</span>
+          </span>
+        </Link>
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          {nav.map((n) => {
+            const active = path === n.href;
+            return (
+              <Link key={n.href} href={n.href} className={`relative px-4 py-2 text-sm font-semibold transition-colors ${active ? "text-primary" : "text-slate-600 hover:text-primary"}`}>
+                {n.label}
+                {active && <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-0.5 h-[3px] rounded bg-accent" />}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="flex shrink-0 items-center gap-2">
+          <a href={`tel:+91${c.phones[0].number}`} className="hidden items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-primary transition hover:bg-soft md:flex">
+            <PhoneIcon className="h-4 w-4" /> +91 {c.phones[0].number}
+          </a>
+          <EnquiryButton className="shrink-0 rounded-full bg-accent px-4 py-2 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm text-primary shadow transition hover:brightness-95 active:scale-95">Enquiry Now</EnquiryButton>
+          <button onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-slate-200 lg:hidden">
+            <span className="relative block h-3.5 w-5">
+              <motion.span className="absolute left-0 top-0 h-0.5 w-5 bg-primary" animate={open ? { y: 6, rotate: 45 } : { y: 0, rotate: 0 }} />
+              <motion.span className="absolute left-0 top-[6px] h-0.5 w-5 bg-primary" animate={{ opacity: open ? 0 : 1 }} />
+              <motion.span className="absolute left-0 top-3 h-0.5 w-5 bg-primary" animate={open ? { y: -6, rotate: -45 } : { y: 0, rotate: 0 }} />
+            </span>
+          </button>
+        </div>
+      </div>
+      <AnimatePresence>
+        {open && (
+          <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden border-t border-slate-100 bg-white lg:hidden">
+            <ul className="mx-auto max-w-6xl space-y-1 px-4 py-3">
+              {nav.map((n, i) => (
+                <motion.li key={n.href} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
+                  <Link href={n.href} className={`block rounded-lg px-3 py-3 font-semibold ${path === n.href ? "bg-soft text-primary" : "text-slate-700"}`}>{n.label}</Link>
+                </motion.li>
+              ))}
+            </ul>
+            <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 pb-4">
+              <a href={`tel:+91${c.phones[0].number}`} className="flex items-center justify-center gap-2 rounded-full border border-slate-300 py-3 font-semibold text-primary"><PhoneIcon className="h-4 w-4" /> Call</a>
+              <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 font-semibold text-white"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+      <motion.div aria-hidden style={{ scaleX: sx, originX: 0 }} className="absolute inset-x-0 bottom-0 h-[3px] bg-accent" />
+    </motion.header>
+  );
+}
