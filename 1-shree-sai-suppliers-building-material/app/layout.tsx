@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import AddressBar from "@/components/AddressBar";
 import FloatingButtons from "@/components/FloatingButtons";
 import EnquiryProvider from "@/components/EnquiryProvider";
+import { underMaintenance } from "@/lib/preview";
 
 const c = site.contact;
 export const metadata: Metadata = {
@@ -34,6 +35,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     address: { "@type": "PostalAddress", streetAddress: c.address, addressCountry: "IN" },
     hasOfferCatalog: { "@type": "OfferCatalog", name: site.list.title, itemListElement: site.list.items.map((i) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: i.title, description: i.desc } })) },
   };
+  if (underMaintenance) {
+    return (
+      <html lang="en">
+        <body style={vars} className="grid min-h-screen place-items-center bg-[#f3efe6] px-6 text-center text-[#071833]">
+          <p className="font-head text-3xl font-black uppercase tracking-wide sm:text-5xl">Under maintenance</p>
+        </body>
+      </html>
+    );
+  }
   return (
     <html lang="en">
       <body style={vars}>
