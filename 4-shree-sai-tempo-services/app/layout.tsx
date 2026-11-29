@@ -3,7 +3,6 @@ import type { CSSProperties } from "react";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { BASE, OG } from "@/lib/seo";
-import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AddressBar from "@/components/AddressBar";
@@ -37,11 +36,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
   return (
     <html lang="en">
-      <body style={vars} className="bg-white">
+      <body style={vars}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
         <a href="#main" className="sr-only z-[70] rounded bg-accent px-4 py-2 font-bold text-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
         <EnquiryProvider>
-          <TopBar />
           <Navbar />
           <main id="main">{children}</main>
           <AddressBar />

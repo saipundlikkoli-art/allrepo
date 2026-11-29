@@ -22,59 +22,58 @@ export default function Navbar() {
   const { scrollYProgress } = useScroll();
   const sx = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   return (
-    <motion.header initial={{ y: -64, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`sticky top-0 z-40 border-b transition-all duration-300 ${scrolled ? "border-slate-200 bg-white/90 shadow-md backdrop-blur-md" : "border-transparent bg-white"}`}>
-      <div className={`mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 transition-all duration-300 ${scrolled ? "py-2" : "py-3.5"}`}>
-        <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl sm:h-11 sm:w-11 bg-primary font-head text-lg font-black text-accent">{site.mark}</span>
-          <span className="min-w-0 leading-tight">
-            <span className="block font-head text-[15px] font-extrabold text-primary sm:text-lg">{c.name}</span>
-            <span className="hidden text-xs font-medium text-slate-500 sm:block">{site.short}</span>
+    <motion.header initial={{ y: -64, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.45, ease: "easeOut" }}
+      className={`sticky top-0 z-40 bg-[#0b1220] text-white ${scrolled ? "shadow-[0_8px_0_0_#FCA311]" : "border-b-4 border-accent"}`}>
+      <div className="relative mx-auto flex h-16 max-w-6xl items-center px-3 sm:px-4">
+        <Link href="/" className="z-10 flex min-w-0 items-center gap-2.5">
+          <span className="grid h-10 w-10 shrink-0 -skew-x-6 place-items-center bg-accent font-head text-sm font-black text-[#0b1220]">{site.mark}</span>
+          <span className="min-w-0 leading-none">
+            <span className="block truncate font-head text-sm font-black uppercase tracking-wider sm:text-base">{c.name}</span>
+            <span className="mt-1 hidden text-[10px] font-bold uppercase tracking-[0.22em] text-accent sm:block">{site.short}</span>
           </span>
         </Link>
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex" aria-label="Main">
           {nav.map((n) => {
             const active = path === n.href;
             return (
-              <Link key={n.href} href={n.href} className={`relative px-4 py-2 text-sm font-semibold transition-colors ${active ? "text-primary" : "text-slate-600 hover:text-primary"}`}>
+              <Link key={n.href} href={n.href} className={`px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] transition xl:px-4 ${active ? "bg-accent text-[#0b1220]" : "text-white/75 hover:text-white"}`}>
                 {n.label}
-                {active && <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-0.5 h-[3px] rounded bg-accent" />}
               </Link>
             );
           })}
         </nav>
-        <div className="flex shrink-0 items-center gap-2">
-          <a href={`tel:+91${c.phones[0].number}`} className="hidden items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-primary transition hover:bg-soft md:flex">
+        <div className="z-10 ml-auto flex shrink-0 items-center gap-2">
+          <a href={`tel:+91${c.phones[0].number}`} className="hidden items-center gap-2 text-sm font-bold text-accent xl:flex">
             <PhoneIcon className="h-4 w-4" /> +91 {c.phones[0].number}
           </a>
-          <EnquiryButton className="shrink-0 rounded-full bg-accent px-4 py-2 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm text-primary shadow transition hover:brightness-95 active:scale-95">Enquiry Now</EnquiryButton>
-          <button onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-slate-200 lg:hidden">
+          <EnquiryButton className="shrink-0 -skew-x-6 bg-accent px-4 py-2 text-xs font-black uppercase tracking-wide text-[#0b1220] transition hover:brightness-95 active:scale-95 sm:px-5 sm:text-sm"><span className="inline-block skew-x-6">Book truck</span></EnquiryButton>
+          <button onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} className="grid h-10 w-10 shrink-0 place-items-center border border-white/20 lg:hidden">
             <span className="relative block h-3.5 w-5">
-              <motion.span className="absolute left-0 top-0 h-0.5 w-5 bg-primary" animate={open ? { y: 6, rotate: 45 } : { y: 0, rotate: 0 }} />
-              <motion.span className="absolute left-0 top-[6px] h-0.5 w-5 bg-primary" animate={{ opacity: open ? 0 : 1 }} />
-              <motion.span className="absolute left-0 top-3 h-0.5 w-5 bg-primary" animate={open ? { y: -6, rotate: -45 } : { y: 0, rotate: 0 }} />
+              <motion.span className="absolute left-0 top-0 h-0.5 w-5 bg-accent" animate={open ? { y: 6, rotate: 45 } : { y: 0, rotate: 0 }} />
+              <motion.span className="absolute left-0 top-[6px] h-0.5 w-5 bg-accent" animate={{ opacity: open ? 0 : 1 }} />
+              <motion.span className="absolute left-0 top-3 h-0.5 w-5 bg-accent" animate={open ? { y: -6, rotate: -45 } : { y: 0, rotate: 0 }} />
             </span>
           </button>
         </div>
       </div>
       <AnimatePresence>
         {open && (
-          <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden border-t border-slate-100 bg-white lg:hidden">
-            <ul className="mx-auto max-w-6xl space-y-1 px-4 py-3">
+          <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden border-t border-white/10 bg-[#0b1220] lg:hidden">
+            <ul className="mx-auto max-w-6xl space-y-1 px-4 py-3 text-center">
               {nav.map((n, i) => (
-                <motion.li key={n.href} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
-                  <Link href={n.href} className={`block rounded-lg px-3 py-3 font-semibold ${path === n.href ? "bg-soft text-primary" : "text-slate-700"}`}>{n.label}</Link>
+                <motion.li key={n.href} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
+                  <Link href={n.href} className={`block px-3 py-3 text-sm font-bold uppercase tracking-[0.16em] ${path === n.href ? "text-accent" : "text-white"}`}>{n.label}</Link>
                 </motion.li>
               ))}
             </ul>
             <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 pb-4">
-              <a href={`tel:+91${c.phones[0].number}`} className="flex items-center justify-center gap-2 rounded-full border border-slate-300 py-3 font-semibold text-primary"><PhoneIcon className="h-4 w-4" /> Call</a>
-              <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 font-semibold text-white"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
+              <a href={`tel:+91${c.phones[0].number}`} className="flex items-center justify-center gap-2 border border-white/30 py-3 font-semibold text-white"><PhoneIcon className="h-4 w-4" /> Call</a>
+              <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 bg-[#25D366] py-3 font-semibold text-white"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
             </div>
           </motion.nav>
         )}
       </AnimatePresence>
-      <motion.div aria-hidden style={{ scaleX: sx, originX: 0 }} className="absolute inset-x-0 bottom-0 h-[3px] bg-accent" />
+      <motion.div aria-hidden style={{ scaleX: sx, originX: 0 }} className="absolute inset-x-0 bottom-0 h-1 bg-accent" />
     </motion.header>
   );
 }

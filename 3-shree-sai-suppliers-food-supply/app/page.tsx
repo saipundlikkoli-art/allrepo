@@ -6,55 +6,55 @@ import Faq from "@/components/Faq";
 import CardGrid from "@/components/CardGrid";
 import { Reveal } from "@/components/Motion";
 import EnquiryButton from "@/components/EnquiryButton";
-import { PinIcon } from "@/components/Icons";
 
 export default function Home() {
   return (
     <>
       <Hero />
       <Marquee />
-      <section className="mx-auto max-w-6xl px-4 py-14 md:py-20">
+      <section className="mx-auto max-w-6xl px-4 py-16 text-center">
         <Reveal>
-          <h2 className="text-3xl font-bold text-primary md:text-4xl">{site.list.title}</h2>
-          <p className="mb-10 mt-2 max-w-xl text-lg text-slate-600">{site.list.sub}</p>
+          <p className="font-head text-lg italic text-[#8a5a2b]">The godown list</p>
+          <h2 className="font-head text-5xl text-primary">{site.list.title}</h2>
+          <p className="mx-auto mb-10 mt-3 max-w-xl text-lg text-[#5c4632]">{site.list.sub}</p>
         </Reveal>
-        <CardGrid items={site.list.items} />
+        <div className="text-left"><CardGrid items={site.list.items} /></div>
       </section>
-      <section className="bg-soft">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:py-20 md:grid-cols-2">
+      <section className="bg-[#f3e6c8]/60 px-4 py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
+          <img src="/images/about.jpg" alt="Rice, oil, spices and sugar for bulk kitchens" className="h-[420px] w-full rounded-[2rem] border-8 border-white object-cover" />
           <Reveal>
-            <h2 className="text-3xl font-bold text-primary md:text-4xl">About {site.contact.name}</h2>
-            <div className="mt-4 space-y-3 text-lg text-slate-700">{site.about.map((t) => <p key={t}>{t}</p>)}</div>
-            <p className="mt-5 flex items-start gap-2 font-semibold text-primary"><PinIcon className="mt-1 h-5 w-5 shrink-0" />{site.area}</p>
-            <Link href="/about-us" className="mt-6 inline-block border-b-2 border-accent pb-0.5 font-bold text-primary">Read more about us</Link>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <h3 className="text-2xl font-bold text-primary">How to order</h3>
-            <ol className="mt-5 space-y-4">
-              {site.steps.map((s, i) => (
-                <li key={s.title} className="flex gap-4 rounded-xl bg-white p-4 shadow-sm">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent font-bold text-primary">{i + 1}</span>
-                  <span><span className="block font-bold text-primary">{s.title}</span><span className="text-slate-600">{s.desc}</span></span>
-                </li>
-              ))}
-            </ol>
+            <h2 className="font-head text-4xl text-primary">About {site.contact.name}</h2>
+            <div className="mt-4 space-y-3 text-lg leading-relaxed text-[#4b3a28]">{site.about.map((t) => <p key={t}>{t}</p>)}</div>
+            <p className="mt-4 font-head italic text-[#8a5a2b]">{site.area}</p>
+            <Link href="/about-us" className="mt-6 inline-block font-head text-lg text-primary underline decoration-accent decoration-2 underline-offset-4">Read our story</Link>
           </Reveal>
         </div>
+        <ol className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-3">
+          {site.steps.map((s, i) => (
+            <li key={s.title} className="text-center">
+              <p className="font-head text-5xl text-accent">{i + 1}</p>
+              <p className="mt-2 font-head text-2xl text-primary">{s.title}</p>
+              <p className="mt-1 text-[#5c4632]">{s.desc}</p>
+            </li>
+          ))}
+        </ol>
       </section>
       {site.extra && (
-        <section className="mx-auto max-w-6xl px-4 py-14 md:py-20">
-          <Reveal>
-            <h2 className="text-3xl font-bold text-primary md:text-4xl">{site.extra.title}</h2>
-            <p className="mb-10 mt-2 text-lg text-slate-600">{site.extra.sub}</p>
+        <section className="mx-auto max-w-6xl px-4 py-16">
+          <Reveal className="text-center">
+            <h2 className="font-head text-4xl text-primary">{site.extra.title}</h2>
+            <p className="mx-auto mb-10 mt-2 max-w-xl text-lg text-[#5c4632]">{site.extra.sub}</p>
           </Reveal>
           <CardGrid items={site.extra.items} cta="Ask about this" />
         </section>
       )}
       <Faq />
-      <section className="bg-primary text-white">
-        <Reveal className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-4 py-14">
-          <h2 className="max-w-xl text-3xl font-bold">Tell us what you need. We will send a quote.</h2>
-          <EnquiryButton className="rounded-full bg-accent px-8 py-3.5 font-bold text-primary transition hover:brightness-95 active:scale-95">Enquiry Now</EnquiryButton>
+      <section className="bg-primary px-4 py-16 text-center text-[#F6E7C1]">
+        <Reveal>
+          <p className="font-head text-lg italic text-accent">Today&apos;s order</p>
+          <h2 className="mx-auto mt-2 max-w-2xl font-head text-4xl">Send the item list. We confirm rate and packing.</h2>
+          <EnquiryButton className="mt-6 rounded-full bg-accent px-8 py-3.5 font-bold text-primary">Enquiry Now</EnquiryButton>
         </Reveal>
       </section>
     </>

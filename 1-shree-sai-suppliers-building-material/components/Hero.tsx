@@ -1,39 +1,36 @@
 "use client";
 import { motion } from "framer-motion";
 import { site } from "@/lib/site";
-import { patternStyle } from "@/lib/pattern";
+import { heroImg } from "@/lib/media";
 import { PhoneIcon, WhatsAppIcon } from "./Icons";
 import EnquiryButton from "./EnquiryButton";
 
 export default function Hero() {
   const c = site.contact;
-  const split = site.hero === "split";
-  const up = (d: number) => ({ initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay: d, ease: "easeOut" as const } });
-  const cards = site.highlights.map((h, i) => (
-    <motion.li key={h.title} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 + i * 0.12, duration: 0.6 }}
-      className="rounded-xl border border-white/15 bg-white/10 p-5 text-left backdrop-blur">
-      <p className="font-head text-xl font-bold text-accent">{h.title}</p>
-      <p className="mt-1 text-sm text-white/80">{h.desc}</p>
-    </motion.li>
-  ));
+  const up = (d: number) => ({ initial: { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay: d, ease: "easeOut" as const } });
   return (
-    <section className="relative overflow-hidden bg-primary text-white">
-      <div className="absolute inset-0" style={patternStyle(site.pattern)} />
-      <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/35" />
-      <div className={`relative mx-auto max-w-6xl px-4 pt-12 md:pt-24 ${split ? "grid items-center gap-10 pb-12 md:grid-cols-5 md:pb-24" : "pb-10 text-center"}`}>
-        <div className={split ? "md:col-span-3" : "mx-auto max-w-3xl"}>
-          <motion.p {...up(0)} className="inline-block rounded-full border border-accent/60 px-4 py-1 text-sm font-semibold text-accent">{c.name}</motion.p>
-          <motion.h1 {...up(0.1)} className="mt-5 text-[2rem] font-bold leading-[1.15] sm:text-5xl md:text-6xl">{site.banner}</motion.h1>
-          <motion.p {...up(0.2)} className={`mt-5 max-w-xl text-lg text-white/80 ${split ? "" : "mx-auto"}`}>{site.intro}</motion.p>
-          <motion.div {...up(0.3)} className={`mt-8 flex flex-wrap gap-3 ${split ? "" : "justify-center"}`}>
-            <EnquiryButton className="grow rounded-full bg-accent px-7 py-3.5 sm:grow-0 font-bold text-primary shadow-lg transition hover:brightness-95 active:scale-95">Enquiry Now</EnquiryButton>
-            <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex grow items-center justify-center gap-2 sm:grow-0 rounded-full bg-[#25D366] px-6 py-3.5 font-bold text-white transition hover:brightness-95 active:scale-95"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
-            <a href={`tel:+91${c.phones[0].number}`} className="flex grow items-center justify-center gap-2 sm:grow-0 rounded-full border border-white/50 px-6 py-3.5 font-bold transition hover:bg-white/10 active:scale-95"><PhoneIcon className="h-5 w-5" /> Call now</a>
-          </motion.div>
-        </div>
-        {split && <ul className="space-y-3 md:col-span-2">{cards}</ul>}
+    <section className="relative overflow-hidden bg-[#071833] text-white">
+      <img src={heroImg} alt="Cement, steel, sand and bricks stacked at the yard" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#071833] via-[#071833]/88 to-[#071833]/25" />
+      <div className="relative mx-auto flex max-w-6xl flex-col justify-end px-4 py-8 md:py-12">
+        <motion.p {...up(0)} className="text-xs font-bold uppercase tracking-[0.28em] text-accent">Yard supply · {site.area}</motion.p>
+        <motion.h1 {...up(0.1)} className="mt-3 max-w-3xl text-3xl font-black uppercase leading-[1.1] sm:text-4xl md:text-5xl">{site.banner}</motion.h1>
+        <motion.p {...up(0.2)} className="mt-3 max-w-xl text-base text-white/80 md:text-lg">{site.intro}</motion.p>
+        <motion.div {...up(0.3)} className="mt-5 flex flex-wrap gap-2">
+          <EnquiryButton className="grow bg-accent px-7 py-3.5 font-bold text-primary shadow-lg transition hover:brightness-95 active:scale-95 sm:grow-0">Enquiry Now</EnquiryButton>
+          <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex grow items-center justify-center gap-2 bg-[#25D366] px-6 py-3.5 font-bold text-white transition hover:brightness-95 active:scale-95 sm:grow-0"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
+          <a href={`tel:+91${c.phones[0].number}`} className="flex grow items-center justify-center gap-2 border border-white/50 px-6 py-3.5 font-bold transition hover:bg-white/10 active:scale-95 sm:grow-0"><PhoneIcon className="h-5 w-5" /> Call now</a>
+        </motion.div>
+        <ul className="mt-6 grid gap-2 sm:grid-cols-3">
+          {site.highlights.map((h, i) => (
+            <motion.li key={h.title} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 + i * 0.1 }}
+              className="border-l-4 border-accent bg-black/35 p-4 backdrop-blur-sm">
+              <p className="font-head text-lg font-bold uppercase tracking-wide text-accent">{h.title}</p>
+              <p className="mt-1 text-sm text-white/80">{h.desc}</p>
+            </motion.li>
+          ))}
+        </ul>
       </div>
-      {!split && <ul className="relative mx-auto grid max-w-6xl gap-4 px-4 pb-14 sm:grid-cols-3">{cards}</ul>}
     </section>
   );
 }

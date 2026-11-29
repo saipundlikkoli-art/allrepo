@@ -1,28 +1,23 @@
 import { site } from "@/lib/site";
 import { PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
-import { Reveal } from "./Motion";
 
 export default function AddressBar() {
   const c = site.contact;
   return (
-    <section aria-label="Address and contact" className="border-t-4 border-accent bg-primary text-white">
-      <Reveal className="mx-auto grid max-w-6xl gap-6 px-4 pb-14 pt-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
+    <section aria-label="Address and contact" className="border-y-4 border-[#071833] bg-[#e7e0d2] text-[#071833]">
+      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 md:grid-cols-[1.4fr_auto] md:items-center">
         <div className="flex items-start gap-4">
-          <PinIcon className="mt-1 h-9 w-9 shrink-0 text-accent" />
-          <div className="min-w-0">
-            <span className="inline-block rounded-md bg-accent px-3 py-0.5 text-sm font-extrabold text-primary">Address :</span>
-            <p className="mt-2 font-head text-lg font-bold leading-snug sm:text-xl">{c.address}</p>
+          <span className="grid h-12 w-12 shrink-0 place-items-center bg-[#071833] text-accent"><PinIcon className="h-6 w-6" /></span>
+          <div>
+            <p className="text-xs font-black uppercase tracking-[0.2em]">Dispatch address</p>
+            <p className="mt-1 font-head text-lg font-bold leading-snug">{c.address}</p>
           </div>
         </div>
-        <div className="flex flex-col gap-3 border-t border-white/20 pt-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-          <a href={`tel:+91${c.phones[0].number}`} className="flex items-center gap-3 text-xl font-bold transition hover:text-accent sm:text-2xl">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent text-primary"><PhoneIcon className="h-5 w-5" /></span>+91 {c.phones[0].number}
-          </a>
-          <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-xl font-bold transition hover:text-accent sm:text-2xl">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#25D366] text-white"><WhatsAppIcon className="h-6 w-6" /></span>+91 {c.whatsapp}
-          </a>
+        <div className="flex flex-wrap gap-3">
+          <a href={`tel:+91${c.phones[0].number}`} className="flex items-center gap-2 bg-[#071833] px-4 py-3 font-bold text-white"><PhoneIcon className="h-4 w-4 text-accent" /> +91 {c.phones[0].number}</a>
+          <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-[#25D366] px-4 py-3 font-bold text-white"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }
