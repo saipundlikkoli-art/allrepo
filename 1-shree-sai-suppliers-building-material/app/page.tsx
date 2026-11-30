@@ -30,7 +30,7 @@ export default function Home() {
             <h2 className="mt-2 text-3xl font-black uppercase text-primary md:text-4xl">About {site.contact.name}</h2>
             <div className="mt-4 space-y-3 text-lg text-slate-700">{site.about.map((t) => <p key={t}>{t}</p>)}</div>
             <p className="mt-5 flex items-start gap-2 font-bold text-primary"><PinIcon className="mt-1 h-5 w-5 shrink-0" />{site.area}</p>
-            {onlyHome ? <span className="mt-6 inline-block cursor-default bg-primary/40 px-5 py-2 font-bold uppercase tracking-wide text-white">Read more</span> : <Link href="/about-us" className="mt-6 inline-block bg-primary px-5 py-2 font-bold uppercase tracking-wide text-white">Read more</Link>}
+            {onlyHome ? <span className="mt-6 inline-block cursor-default rounded-full bg-primary/40 px-6 py-2.5 font-bold uppercase tracking-wide text-white">Read more</span> : <Link href="/about-us" className="mt-6 inline-block rounded-full bg-primary px-6 py-2.5 font-bold uppercase tracking-wide text-white shadow-sm">Read more</Link>}
           </Reveal>
         </div>
       </section>
@@ -61,7 +61,7 @@ export default function Home() {
       <section className="bg-accent text-[#071833]">
         <Reveal className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-4 py-10">
           <h2 className="max-w-xl text-3xl font-black uppercase">Share the quantity. We quote the load.</h2>
-          <EnquiryButton className="bg-[#071833] px-8 py-3.5 font-bold uppercase tracking-wide text-white transition hover:opacity-90">Enquiry Now</EnquiryButton>
+          <EnquiryButton className="rounded-full bg-[#071833] px-8 py-3.5 font-bold uppercase tracking-wide text-white shadow-md transition hover:opacity-90">Enquiry Now</EnquiryButton>
         </Reveal>
       </section>
     </>

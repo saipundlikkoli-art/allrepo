@@ -27,7 +27,7 @@ export default function Navbar() {
       className={`sticky top-0 z-40 border-b border-white/10 bg-[#071833] text-white transition-shadow ${scrolled ? "shadow-xl" : ""}`}>
       <div className={`relative mx-auto flex max-w-6xl items-center px-3 sm:px-4 ${scrolled ? "h-16" : "h-[4.5rem]"}`}>
         <Link href="/" className="z-10 flex min-w-0 items-center gap-2.5">
-          <span className="grid h-10 w-10 shrink-0 place-items-center bg-accent font-head text-lg font-black text-[#071833]">{site.mark}</span>
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent font-head text-lg font-black text-[#071833] shadow-sm">{site.mark}</span>
           <span className="min-w-0 leading-tight">
             <span className="block truncate font-head text-[15px] font-extrabold uppercase tracking-wide sm:text-base">{c.name}</span>
             <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-accent sm:block">{site.short}</span>
@@ -47,11 +47,11 @@ export default function Navbar() {
           })}
         </nav>
         <div className="z-10 ml-auto flex shrink-0 items-center gap-2">
-          <a href={`tel:+91${c.phones[0].number}`} className="hidden items-center gap-2 border border-white/25 px-3 py-2 text-sm font-semibold text-white transition hover:border-accent hover:text-accent xl:flex">
+          <a href={`tel:+91${c.phones[0].number}`} className="hidden items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold text-white transition hover:border-accent hover:text-accent xl:flex">
             <PhoneIcon className="h-4 w-4" /> +91 {c.phones[0].number}
           </a>
-          <EnquiryButton className="shrink-0 bg-accent px-4 py-2 text-xs font-bold text-[#071833] shadow transition hover:brightness-95 active:scale-95 sm:px-5 sm:py-2.5 sm:text-sm">Enquiry Now</EnquiryButton>
-          <button onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} className="grid h-10 w-10 shrink-0 place-items-center border border-white/20 lg:hidden">
+          <EnquiryButton className="shrink-0 rounded-full bg-accent px-5 py-2.5 text-xs font-bold text-[#071833] shadow-md transition hover:brightness-95 active:scale-95 sm:text-sm">Enquiry Now</EnquiryButton>
+          <button onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/25 lg:hidden">
             <span className="relative block h-3.5 w-5">
               <motion.span className="absolute left-0 top-0 h-0.5 w-5 bg-white" animate={open ? { y: 6, rotate: 45 } : { y: 0, rotate: 0 }} />
               <motion.span className="absolute left-0 top-[6px] h-0.5 w-5 bg-white" animate={{ opacity: open ? 0 : 1 }} />
@@ -75,8 +75,8 @@ export default function Navbar() {
               })}
             </ul>
             <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 pb-4">
-              <a href={`tel:+91${c.phones[0].number}`} className="flex items-center justify-center gap-2 border border-white/30 py-3 font-semibold text-white"><PhoneIcon className="h-4 w-4" /> Call</a>
-              <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 bg-[#25D366] py-3 font-semibold text-white"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
+              <a href={`tel:+91${c.phones[0].number}`} className="flex items-center justify-center gap-2 rounded-full border border-white/30 py-3 font-semibold text-white"><PhoneIcon className="h-4 w-4" /> Call</a>
+              <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 font-semibold text-white"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
             </div>
           </motion.nav>
         )}

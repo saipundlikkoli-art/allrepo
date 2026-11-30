@@ -14,7 +14,7 @@ export default function Footer() {
             <p className="text-xs font-black uppercase tracking-[0.22em]">Material desk</p>
             <p className="font-head text-2xl font-black uppercase">Send the list. Get the rate.</p>
           </div>
-          <EnquiryButton className="bg-[#071833] px-7 py-3 font-bold uppercase tracking-wide text-white transition hover:opacity-90 active:scale-95">Enquiry Now</EnquiryButton>
+          <EnquiryButton className="rounded-full bg-[#071833] px-8 py-3.5 font-bold uppercase tracking-wide text-white shadow-md transition hover:opacity-90 active:scale-95">Enquiry Now</EnquiryButton>
         </div>
       </div>
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-4 py-10 text-center md:grid-cols-2 md:text-left lg:grid-cols-12">
@@ -23,8 +23,8 @@ export default function Footer() {
           <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">{site.short}</p>
           <p className="mt-4 max-w-xs">{site.banner}</p>
           <div className="mt-5 flex justify-center gap-2 md:justify-start">
-            <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid h-11 w-11 place-items-center bg-[#25D366] text-white"><WhatsAppIcon className="h-6 w-6" /></a>
-            <a href={`tel:+91${c.phones[0].number}`} aria-label="Call" className="grid h-11 w-11 place-items-center bg-accent text-[#071833]"><PhoneIcon className="h-5 w-5" /></a>
+            <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid h-11 w-11 place-items-center rounded-full bg-[#25D366] text-white shadow-md"><WhatsAppIcon className="h-6 w-6" /></a>
+            <a href={`tel:+91${c.phones[0].number}`} aria-label="Call" className="grid h-11 w-11 place-items-center rounded-full bg-accent text-[#071833] shadow-md"><PhoneIcon className="h-5 w-5" /></a>
           </div>
         </div>
         <div className="lg:col-span-2">
