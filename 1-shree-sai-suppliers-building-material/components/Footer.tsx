@@ -7,41 +7,41 @@ import EnquiryButton from "./EnquiryButton";
 export default function Footer() {
   const c = site.contact;
   return (
-    <footer className="w-full overflow-hidden bg-[#E65100] text-sm text-white/75">
-      <div className="bg-[#E65100] text-white">
+    <footer className="w-full overflow-hidden bg-[#071833] text-sm text-white/75">
+      <div className="bg-accent text-[#071833]">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-4 px-4 py-5 text-center sm:flex-row sm:justify-between sm:text-left">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.22em]">Material desk</p>
             <p className="font-head text-2xl font-black uppercase">Send the list. Get the rate.</p>
           </div>
-          <EnquiryButton className="bg-white px-7 py-3 font-bold uppercase tracking-wide text-[#E65100] transition hover:bg-[#fff4ec] active:scale-95">Enquiry Now</EnquiryButton>
+          <EnquiryButton className="bg-[#071833] px-7 py-3 font-bold uppercase tracking-wide text-white transition hover:opacity-90 active:scale-95">Enquiry Now</EnquiryButton>
         </div>
       </div>
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-4 py-10 text-center md:grid-cols-2 md:text-left lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="font-head text-2xl font-black uppercase text-white">{c.name}</p>
-          <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-white">{site.short}</p>
+          <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">{site.short}</p>
           <p className="mt-4 max-w-xs">{site.banner}</p>
           <div className="mt-5 flex justify-center gap-2 md:justify-start">
             <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid h-11 w-11 place-items-center bg-[#25D366] text-white"><WhatsAppIcon className="h-6 w-6" /></a>
-            <a href={`tel:+91${c.phones[0].number}`} aria-label="Call" className="grid h-11 w-11 place-items-center bg-white text-[#E65100]"><PhoneIcon className="h-5 w-5" /></a>
+            <a href={`tel:+91${c.phones[0].number}`} aria-label="Call" className="grid h-11 w-11 place-items-center bg-accent text-[#071833]"><PhoneIcon className="h-5 w-5" /></a>
           </div>
         </div>
         <div className="lg:col-span-2">
-          <p className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-white">Pages</p>
-          <ul className="space-y-2">{nav.map((n) => <li key={n.href}>{onlyHome && n.href !== "/" ? <span className="cursor-default uppercase tracking-wide text-white/40">{n.label}</span> : <Link className="uppercase tracking-wide hover:text-white" href={n.href}>{n.label}</Link>}</li>)}</ul>
+          <p className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-accent">Pages</p>
+          <ul className="space-y-2">{nav.map((n) => <li key={n.href}>{onlyHome && n.href !== "/" ? <span className="cursor-default uppercase tracking-wide text-white/40">{n.label}</span> : <Link className="uppercase tracking-wide hover:text-accent" href={n.href}>{n.label}</Link>}</li>)}</ul>
         </div>
         <div className="lg:col-span-3">
-          <p className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-white">{site.list.title}</p>
+          <p className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-accent">{site.list.title}</p>
           <ul className="space-y-2">{site.list.items.slice(0, 6).map((i) => <li key={i.title}>{i.title}</li>)}</ul>
         </div>
         <div className="lg:col-span-3">
-          <p className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-white">Yard</p>
+          <p className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-accent">Yard</p>
           <ul className="space-y-3">
-            <li className="flex gap-2"><PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-white" />{c.address}</li>
-            {c.phones.map((p) => <li key={p.number} className="flex gap-2"><PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-white" /><a className="hover:text-white" href={`tel:+91${p.number}`}>+91 {p.number}</a></li>)}
-            <li className="flex gap-2"><WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-white" /><a className="hover:text-white" href={`https://wa.me/91${c.whatsapp}`}>+91 {c.whatsapp}</a></li>
-            {c.email && <li className="flex gap-2"><MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-white" /><a className="break-all hover:text-white" href={`mailto:${c.email}`}>{c.email}</a></li>}
+            <li className="flex gap-2"><PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{c.address}</li>
+            {c.phones.map((p) => <li key={p.number} className="flex gap-2"><PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><a className="hover:text-accent" href={`tel:+91${p.number}`}>+91 {p.number}</a></li>)}
+            <li className="flex gap-2"><WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><a className="hover:text-accent" href={`https://wa.me/91${c.whatsapp}`}>+91 {c.whatsapp}</a></li>
+            {c.email && <li className="flex gap-2"><MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><a className="break-all hover:text-accent" href={`mailto:${c.email}`}>{c.email}</a></li>}
           </ul>
         </div>
       </div>

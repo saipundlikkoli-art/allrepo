@@ -4,17 +4,17 @@ import { PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
 export default function AddressBar() {
   const c = site.contact;
   return (
-    <section aria-label="Address and contact" className="border-y-4 border-[#E65100] bg-[#e7e0d2] text-[#E65100]">
+    <section aria-label="Address and contact" className="border-y-4 border-[#071833] bg-[#e7e0d2] text-[#071833]">
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 md:grid-cols-[1.4fr_auto] md:items-center">
         <div className="flex items-start gap-4">
-          <span className="grid h-12 w-12 shrink-0 place-items-center bg-[#E65100] text-accent"><PinIcon className="h-6 w-6" /></span>
+          <span className="grid h-12 w-12 shrink-0 place-items-center bg-[#071833] text-accent"><PinIcon className="h-6 w-6" /></span>
           <div>
             <p className="text-xs font-black uppercase tracking-[0.2em]">Dispatch address</p>
             <p className="mt-1 font-head text-lg font-bold leading-snug">{c.address}</p>
           </div>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href={`tel:+91${c.phones[0].number}`} className="flex items-center gap-2 bg-[#E65100] px-4 py-3 font-bold text-white"><PhoneIcon className="h-4 w-4 text-accent" /> +91 {c.phones[0].number}</a>
+          <a href={`tel:+91${c.phones[0].number}`} className="flex items-center gap-2 bg-[#071833] px-4 py-3 font-bold text-white"><PhoneIcon className="h-4 w-4 text-accent" /> +91 {c.phones[0].number}</a>
           <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-[#25D366] px-4 py-3 font-bold text-white"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
         </div>
       </div>

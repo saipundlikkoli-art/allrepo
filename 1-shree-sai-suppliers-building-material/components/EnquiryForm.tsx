@@ -14,7 +14,7 @@ export default function EnquiryForm({ item = "", onSent }: { item?: string; onSe
     setSent(true);
     onSent?.();
   };
-  const input = "mt-1 w-full text-base border-2 border-[#E65100]/20 bg-white px-3 py-2.5 transition focus:border-primary focus:ring-2 focus:ring-accent";
+  const input = "mt-1 w-full text-base border-2 border-[#071833]/20 bg-white px-3 py-2.5 transition focus:border-primary focus:ring-2 focus:ring-accent";
   return (
     <form onSubmit={send} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -29,7 +29,7 @@ export default function EnquiryForm({ item = "", onSent }: { item?: string; onSe
         </select>
       </label>
       <label className="block text-sm font-semibold">Quantity and details<textarea required rows={3} className={input} value={f.details} onChange={set("details")} /></label>
-      <button className="flex w-full items-center justify-center gap-2 bg-[#FF5500] px-4 py-3 font-bold uppercase tracking-wide text-white transition hover:bg-[#E04400] active:scale-[.98]">
+      <button className="flex w-full items-center justify-center gap-2 bg-[#071833] px-4 py-3 font-bold uppercase tracking-wide text-accent transition hover:opacity-90 active:scale-[.98]">
         <WhatsAppIcon className="h-5 w-5" /> Send enquiry on WhatsApp
       </button>
       {sent && <p className="text-center text-sm text-slate-600">WhatsApp opened with your message. Press send there to reach us.</p>}

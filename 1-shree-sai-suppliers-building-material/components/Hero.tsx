@@ -12,11 +12,11 @@ export default function Hero() {
     <section className="bg-white text-[#1c1917]">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 md:grid-cols-2 md:py-12">
         <div>
-          <motion.p {...up(0)} className="text-xs font-bold uppercase tracking-[0.22em] text-[#E65100]">Yard supply · {site.area}</motion.p>
+          <motion.p {...up(0)} className="text-xs font-bold uppercase tracking-[0.22em] text-accent">Yard supply · {site.area}</motion.p>
           <motion.h1 {...up(0.1)} className="mt-3 max-w-xl text-3xl font-black uppercase leading-[1.1] text-[#1c1917] sm:text-4xl md:text-5xl">{site.banner}</motion.h1>
           <motion.p {...up(0.2)} className="mt-3 max-w-xl text-base text-[#44403c] md:text-lg">{site.intro}</motion.p>
           <motion.div {...up(0.3)} className="mt-5 flex flex-wrap gap-2">
-            <EnquiryButton className="grow bg-[#FF5500] px-7 py-3.5 font-bold text-white shadow-lg transition hover:bg-[#E04400] active:scale-95 sm:grow-0">Enquiry Now</EnquiryButton>
+            <EnquiryButton className="grow bg-accent px-7 py-3.5 font-bold text-[#071833] shadow-lg transition hover:brightness-95 active:scale-95 sm:grow-0">Enquiry Now</EnquiryButton>
             <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex grow items-center justify-center gap-2 bg-[#25D366] px-6 py-3.5 font-bold text-white transition hover:brightness-95 active:scale-95 sm:grow-0"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
             <a href={`tel:+91${c.phones[0].number}`} className="flex grow items-center justify-center gap-2 border border-[#1c1917] px-6 py-3.5 font-bold text-[#1c1917] transition hover:bg-[#faf7f2] active:scale-95 sm:grow-0"><PhoneIcon className="h-5 w-5" /> Call now</a>
           </motion.div>
@@ -26,7 +26,7 @@ export default function Hero() {
       <ul className="mx-auto grid max-w-6xl gap-3 px-4 pb-8 sm:grid-cols-3 md:pb-12">
         {site.highlights.map((h, i) => (
           <motion.li key={h.title} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + i * 0.1 }}
-            className="border border-[#eadfd4] border-l-4 border-l-[#E65100] bg-[#fffaf6] p-4">
+            className="border border-[#eadfd4] border-l-4 border-l-accent bg-[#fffaf6] p-4">
             <p className="font-head text-lg font-bold uppercase tracking-wide text-[#1c1917]">{h.title}</p>
             <p className="mt-1 text-sm text-[#57534e]">{h.desc}</p>
           </motion.li>

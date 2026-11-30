@@ -14,7 +14,7 @@ export default function Faq() {
         <h2 className="mt-2 text-3xl font-black uppercase text-primary md:text-4xl">Site questions</h2>
         <div className="mt-8 border-t-4 border-primary">
           {site.faqs.map((f, i) => (
-            <div key={f.q} className="border-b border-[#E65100]/15">
+            <div key={f.q} className="border-b border-[#071833]/15">
               <button onClick={() => setO(o === i ? null : i)} aria-expanded={o === i} className="flex w-full items-center gap-4 py-4 text-left">
                 <span className="w-8 font-black text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1 font-bold uppercase tracking-wide text-primary">{f.q}</span>

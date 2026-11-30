@@ -24,20 +24,20 @@ export default function Navbar() {
   const sx = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   return (
     <motion.header initial={{ y: -64, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`sticky top-0 z-40 border-b border-white/10 bg-[#E65100] text-white transition-shadow ${scrolled ? "shadow-xl" : ""}`}>
+      className={`sticky top-0 z-40 border-b border-white/10 bg-[#071833] text-white transition-shadow ${scrolled ? "shadow-xl" : ""}`}>
       <div className={`relative mx-auto flex max-w-6xl items-center px-3 sm:px-4 ${scrolled ? "h-16" : "h-[4.5rem]"}`}>
         <Link href="/" className="z-10 flex min-w-0 items-center gap-2.5">
-          <span className="grid h-10 w-10 shrink-0 place-items-center bg-white font-head text-lg font-black text-[#E65100]">{site.mark}</span>
+          <span className="grid h-10 w-10 shrink-0 place-items-center bg-accent font-head text-lg font-black text-[#071833]">{site.mark}</span>
           <span className="min-w-0 leading-tight">
             <span className="block truncate font-head text-[15px] font-extrabold uppercase tracking-wide sm:text-base">{c.name}</span>
-            <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80 sm:block">{site.short}</span>
+            <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-accent sm:block">{site.short}</span>
           </span>
         </Link>
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex" aria-label="Main">
           {nav.map((n) => {
             const active = path === n.href;
             const locked = onlyHome && n.href !== "/";
-            const cls = `px-3 py-2 text-sm font-semibold uppercase tracking-wide xl:px-4 ${active ? "bg-white text-[#E65100]" : locked ? "cursor-default text-white/50" : "text-white/90 transition-colors hover:text-white"}`;
+            const cls = `px-3 py-2 text-sm font-semibold uppercase tracking-wide xl:px-4 ${active ? "text-accent" : locked ? "cursor-default text-white/40" : "text-white/80 transition-colors hover:text-white"}`;
             if (locked) return <span key={n.href} className={cls} aria-disabled="true">{n.label}</span>;
             return (
               <Link key={n.href} href={n.href} className={cls}>
@@ -50,7 +50,7 @@ export default function Navbar() {
           <a href={`tel:+91${c.phones[0].number}`} className="hidden items-center gap-2 border border-white/25 px-3 py-2 text-sm font-semibold text-white transition hover:border-accent hover:text-accent xl:flex">
             <PhoneIcon className="h-4 w-4" /> +91 {c.phones[0].number}
           </a>
-          <EnquiryButton className="shrink-0 bg-white px-4 py-2 text-xs font-bold text-[#E65100] shadow transition hover:bg-[#fff4ec] active:scale-95 sm:px-5 sm:py-2.5 sm:text-sm">Enquiry Now</EnquiryButton>
+          <EnquiryButton className="shrink-0 bg-accent px-4 py-2 text-xs font-bold text-[#071833] shadow transition hover:brightness-95 active:scale-95 sm:px-5 sm:py-2.5 sm:text-sm">Enquiry Now</EnquiryButton>
           <button onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} className="grid h-10 w-10 shrink-0 place-items-center border border-white/20 lg:hidden">
             <span className="relative block h-3.5 w-5">
               <motion.span className="absolute left-0 top-0 h-0.5 w-5 bg-white" animate={open ? { y: 6, rotate: 45 } : { y: 0, rotate: 0 }} />
@@ -62,11 +62,11 @@ export default function Navbar() {
       </div>
       <AnimatePresence>
         {open && (
-          <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden border-t border-white/10 bg-[#E65100] lg:hidden">
+          <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden border-t border-white/10 bg-[#071833] lg:hidden">
             <ul className="mx-auto max-w-6xl space-y-1 px-4 py-3 text-center">
               {nav.map((n, i) => {
                 const locked = onlyHome && n.href !== "/";
-                const cls = `block px-3 py-3 font-semibold uppercase tracking-wide ${path === n.href ? "bg-white text-[#E65100]" : locked ? "cursor-default text-white/50" : "text-white"}`;
+                const cls = `block px-3 py-3 font-semibold uppercase tracking-wide ${path === n.href ? "text-accent" : locked ? "cursor-default text-white/40" : "text-white"}`;
                 return (
                   <motion.li key={n.href} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
                     {locked ? <span className={cls} aria-disabled="true">{n.label}</span> : <Link href={n.href} className={cls}>{n.label}</Link>}
