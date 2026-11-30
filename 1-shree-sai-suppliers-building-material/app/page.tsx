@@ -34,12 +34,12 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-      <section className="bg-[#071833] text-white">
+      <section className="bg-[#E65100] text-white">
         <div className="mx-auto max-w-6xl px-4 py-12">
           <h3 className="text-xs font-black uppercase tracking-[0.22em] text-accent">How a load is booked</h3>
           <ol className="mt-6 grid gap-px bg-white/10 md:grid-cols-3">
             {site.steps.map((s, i) => (
-              <li key={s.title} className="bg-[#071833] p-5">
+              <li key={s.title} className="bg-[#E65100] p-5">
                 <span className="text-3xl font-black text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-2 text-lg font-black uppercase">{s.title}</p>
                 <p className="mt-1 text-sm text-white/70">{s.desc}</p>
@@ -58,10 +58,10 @@ export default function Home() {
         </section>
       )}
       <Faq />
-      <section className="bg-accent text-[#071833]">
+      <section className="bg-[#E65100] text-white">
         <Reveal className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-4 py-10">
           <h2 className="max-w-xl text-3xl font-black uppercase">Share the quantity. We quote the load.</h2>
-          <EnquiryButton className="bg-[#071833] px-8 py-3.5 font-bold uppercase tracking-wide text-white">Enquiry Now</EnquiryButton>
+          <EnquiryButton className="bg-white px-8 py-3.5 font-bold uppercase tracking-wide text-[#E65100] transition hover:bg-[#fff4ec]">Enquiry Now</EnquiryButton>
         </Reveal>
       </section>
     </>

@@ -3,8 +3,8 @@ import type { Site } from "./types";
 export const site: Site = {
   "short": "Building Material",
   "theme": {
-    "primary": "#0A2A66",
-    "accent": "#F5B50A",
+    "primary": "#E65100",
+    "accent": "#FF5500",
     "soft": "#EEF3FC",
     "head": "Georgia, 'Times New Roman', serif"
   },

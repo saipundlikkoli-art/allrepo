@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   if (underMaintenance) {
     return (
       <html lang="en">
-        <body style={vars} className="grid min-h-screen place-items-center bg-[#f3efe6] px-6 text-center text-[#071833]">
+        <body style={vars} className="grid min-h-screen place-items-center bg-[#f3efe6] px-6 text-center text-[#E65100]">
           <p className="font-head text-3xl font-black uppercase tracking-wide sm:text-5xl">Under maintenance</p>
         </body>
       </html>

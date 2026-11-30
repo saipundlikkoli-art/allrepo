@@ -16,7 +16,7 @@ export default function About() {
           <Reveal><p className="text-xs font-black uppercase tracking-[0.2em] text-primary">{site.area}</p></Reveal>
         </div>
       </section>
-      <section className="bg-[#071833] text-white">
+      <section className="bg-[#E65100] text-white">
         <div className="mx-auto grid max-w-6xl md:grid-cols-3">
           {site.highlights.map((h, i) => (
             <Reveal key={h.title} delay={i * 0.1} className="border-t-4 border-accent p-6">
