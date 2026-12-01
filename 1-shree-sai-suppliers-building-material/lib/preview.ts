@@ -3,4 +3,4 @@
  *  onlyHome: when the site is back, keep other pages off until this is also false.
  */
 export const underMaintenance = false;
-export const onlyHome = true;
+export const onlyHome = false;

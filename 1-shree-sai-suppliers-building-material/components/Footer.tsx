@@ -21,7 +21,7 @@ export default function Footer() {
         <div className="lg:col-span-4">
           <p className="font-head text-2xl font-black uppercase text-white">{c.name}</p>
           <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">{site.short}</p>
-          <p className="mt-4 max-w-xs">{site.banner}</p>
+          <p className="mx-auto mt-4 max-w-xs md:mx-0">{site.banner}</p>
           <div className="mt-5 flex justify-center gap-2 md:justify-start">
             <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid h-11 w-11 place-items-center rounded-full bg-[#25D366] text-white shadow-md"><WhatsAppIcon className="h-6 w-6" /></a>
             <a href={`tel:+91${c.phones[0].number}`} aria-label="Call" className="grid h-11 w-11 place-items-center rounded-full bg-accent text-[#071833] shadow-md"><PhoneIcon className="h-5 w-5" /></a>
@@ -38,10 +38,10 @@ export default function Footer() {
         <div className="lg:col-span-3">
           <p className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-accent">Yard</p>
           <ul className="space-y-3">
-            <li className="flex gap-2"><PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{c.address}</li>
-            {c.phones.map((p) => <li key={p.number} className="flex gap-2"><PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><a className="hover:text-accent" href={`tel:+91${p.number}`}>+91 {p.number}</a></li>)}
-            <li className="flex gap-2"><WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><a className="hover:text-accent" href={`https://wa.me/91${c.whatsapp}`}>+91 {c.whatsapp}</a></li>
-            {c.email && <li className="flex gap-2"><MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><a className="break-all hover:text-accent" href={`mailto:${c.email}`}>{c.email}</a></li>}
+            <li className="flex flex-col items-center gap-1 text-center md:flex-row md:items-start md:gap-2 md:text-left"><PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span>{c.address}</span></li>
+            {c.phones.map((p) => <li key={p.number} className="flex items-center justify-center gap-2 md:justify-start"><PhoneIcon className="h-4 w-4 shrink-0 text-accent" /><a className="hover:text-accent" href={`tel:+91${p.number}`}>+91 {p.number}</a></li>)}
+            <li className="flex items-center justify-center gap-2 md:justify-start"><WhatsAppIcon className="h-4 w-4 shrink-0 text-accent" /><a className="hover:text-accent" href={`https://wa.me/91${c.whatsapp}`}>+91 {c.whatsapp}</a></li>
+            {c.email && <li className="flex items-center justify-center gap-2 md:justify-start"><MailIcon className="h-4 w-4 shrink-0 text-accent" /><a className="break-all hover:text-accent" href={`mailto:${c.email}`}>{c.email}</a></li>}
           </ul>
         </div>
       </div>

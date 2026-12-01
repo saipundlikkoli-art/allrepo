@@ -28,7 +28,7 @@ export default function Navbar() {
       <div className={`relative mx-auto flex max-w-6xl items-center px-3 sm:px-4 ${scrolled ? "h-16" : "h-[4.5rem]"}`}>
         <Link href="/" className="z-10 flex min-w-0 items-center gap-2.5">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent font-head text-lg font-black text-[#071833] shadow-sm">{site.mark}</span>
-          <span className="min-w-0 leading-tight">
+          <span className="hidden min-w-0 leading-tight sm:block">
             <span className="block truncate font-head text-[15px] font-extrabold uppercase tracking-wide sm:text-base">{c.name}</span>
             <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-accent sm:block">{site.short}</span>
           </span>
