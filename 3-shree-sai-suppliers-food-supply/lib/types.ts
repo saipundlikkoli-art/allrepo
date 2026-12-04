@@ -10,5 +10,5 @@ export type Site = {
   pattern: Pattern; hero: "split" | "center";
   domain: string; seo: { title: string; description: string; keywords: string[] }; faqs: { q: string; a: string }[];
   list: Section; extra?: Section;
-  contact: { name: string; address: string; phones: Phone[]; whatsapp: string; email: string };
+  contact: { name: string; address: string; permanent: string; phones: Phone[]; whatsapp: string; email: string };
 };

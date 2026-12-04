@@ -20,7 +20,7 @@ export default function CardGrid({ items, cta = "Enquire now" }: { items: Item[]
           <div className="flex flex-1 flex-col px-5 pb-5">
             <h3 className="font-head text-2xl font-bold text-primary">{i.title}</h3>
             <p className="mt-1 flex-1 text-slate-600">{i.desc}</p>
-            <button onClick={() => open(i.title)} className="mt-4 self-start font-head text-base font-bold text-[#8a5a2b] underline decoration-accent decoration-2 underline-offset-4">{cta}</button>
+            <button onClick={() => open(i.title)} className="mt-4 self-start rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-[#F6E7C1] shadow-sm transition hover:brightness-110">{cta}</button>
           </div>
         </motion.article>
       ))}

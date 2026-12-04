@@ -52,20 +52,21 @@ export const site: Site = {
   },
   "contact": {
     "name": "Shree Sai Bricks Industry",
-    "address": "Shop No. 2, Opposite Kalyanshetti School (Kalyan City High School), Akkalkot-Tuljapur Road, Akkalkot, District Solapur, Maharashtra, Pin Code 413216",
+    "address": "Bhuyar, Taluka Indi, District Bijapur",
+    "permanent": "Talawar Farm House, Bhuyar, Taluka Indi, District Bijapur",
     "phones": [
       {
         "label": "Call",
-        "number": "9175613039"
+        "number": "8088708605"
       }
     ],
-    "whatsapp": "9762619282",
+    "whatsapp": "8088708605",
     "email": ""
   },
   "mark": "SB",
   "pattern": "bricks",
   "hero": "split",
-  "area": "Akkalkot, Solapur district and nearby areas",
+  "area": "Bhuyar, Taluka Indi, District Bijapur and nearby areas",
   "steps": [
     {
       "title": "Share quantity and site",
@@ -80,10 +81,10 @@ export const site: Site = {
       "desc": "Delivery is arranged to your location."
     }
   ],
-  "domain": "https://shree-sai-bricks-industry.vercel.app",
+  "domain": "https://shreesaibricksindustry.com",
   "seo": {
-    "title": "Bricks Manufacturer & Supplier in Akkalkot | Shree Sai Bricks Industry",
-    "description": "Red bricks, fly ash bricks and cement bricks for houses, buildings and boundary walls. Bulk supply with delivery from Shree Sai Bricks Industry.",
+    "title": "Bricks Manufacturer & Supplier in Bhuyar | Shree Sai Bricks Industry",
+    "description": "Red bricks, fly ash bricks and cement bricks for houses, buildings and boundary walls. Bulk supply with delivery from Bhuyar, Taluka Indi, District Bijapur.",
     "keywords": [
       "bricks supplier Akkalkot",
       "red bricks Solapur",

@@ -64,14 +64,15 @@ export const site: Site = {
   },
   "contact": {
     "name": "Shree Sai Tempo Services",
-    "address": "Shop No. 2, Opposite Kalyanshetti School (Kalyan City High School), Akkalkot-Tuljapur Road, Akkalkot, District Solapur, Maharashtra, Pin Code 413216",
+    "address": "Shop No. 2, Kalyanshetti School, Tuljapur-Akkalkot Road, Akkalkot, District Solapur, Maharashtra, Pin Code 413216",
+    "permanent": "C-3908, Effility City, Chakan-Talegaon Road, Kharabwadi, Pune 410501",
     "phones": [
       {
         "label": "Call",
-        "number": "9175613039"
+        "number": "9845643130"
       }
     ],
-    "whatsapp": "9762619282",
+    "whatsapp": "9845643130",
     "email": ""
   },
   "mark": "ST",
@@ -92,7 +93,7 @@ export const site: Site = {
       "desc": "Your goods travel in our own fleet."
     }
   ],
-  "domain": "https://shree-sai-tempo-services.vercel.app",
+  "domain": "https://shreesaitemposervices.in",
   "seo": {
     "title": "Transport Contractor | Full & Part Load All Over South | Shree Sai Tempo Services",
     "description": "Shree Sai Tempo Services is a fleet owner and transport contractor in Akkalkot, Solapur. Full load and part load transport all over South India.",

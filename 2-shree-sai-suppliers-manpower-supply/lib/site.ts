@@ -84,11 +84,12 @@ export const site: Site = {
   },
   "contact": {
     "name": "Shree Sai Suppliers",
-    "address": "Shop No. 2, Opposite Kalyanshetti School (Kalyan City High School), Akkalkot-Tuljapur Road, Akkalkot, District Solapur, Maharashtra, Pin Code 413216",
+    "address": "Shop No. 2, Kalyanshetti School, Tuljapur-Akkalkot Road, Akkalkot, District Solapur, Maharashtra, Pin Code 413216",
+    "permanent": "C-3908, Effility City, Chakan-Talegaon Road, Kharabwadi, Pune 410501",
     "phones": [
       {
         "label": "Call",
-        "number": "9175613039"
+        "number": "9762619282"
       }
     ],
     "whatsapp": "9762619282",
@@ -112,7 +113,7 @@ export const site: Site = {
       "desc": "We stay in touch while the work goes on."
     }
   ],
-  "domain": "https://shree-sai-manpower-supply.vercel.app",
+  "domain": "https://shreesaimanpower.com",
   "seo": {
     "title": "Manpower Supply Services in Akkalkot | Shree Sai Suppliers",
     "description": "Skilled workers, unskilled workers, helpers, drivers and site labour for industrial, commercial and construction work. Bulk manpower supply from Shree Sai Suppliers.",

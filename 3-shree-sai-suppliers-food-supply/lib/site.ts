@@ -1,85 +1,86 @@
 import type { Site } from "./types";
 
 export const site: Site = {
-  "short": "Food Supply",
+  "short": "Fruit Supply",
   "theme": {
     "primary": "#17512F",
     "accent": "#F59E0B",
     "soft": "#F0F7EA",
     "head": "Georgia, 'Times New Roman', serif"
   },
-  "banner": "All Types of Food Supply",
-  "intro": "Rice, grains, pulses, edible oil, spices and sugar in bulk for hotels, canteens and shops.",
+  "banner": "All Types of Fresh Fruit Supply",
+  "intro": "Banana, mango, apple, orange, grapes and pomegranate in bulk for shops, hotels and juice centres.",
   "about": [
-    "Shree Sai Suppliers supplies food essentials in bulk to retailers, hotels, canteens and institutions.",
-    "We focus on steady stock and on-time delivery so your kitchen or shop never runs short."
+    "Shree Sai Suppliers supplies fresh fruit in bulk to retailers, hotels, juice centres and institutions around Akkalkot.",
+    "Crates stay ready and go out on time, so your shop does not run out of fruit."
   ],
   "highlights": [
     {
-      "title": "Bulk Orders",
-      "desc": "Rice, grains, pulses, oil and more in bulk packing."
+      "title": "Bulk Crates",
+      "desc": "Banana, mango, apple and more in crate and box packing."
     },
     {
-      "title": "Reliable Supply",
-      "desc": "Steady stock for shops, hotels and canteens."
+      "title": "Fresh Stock",
+      "desc": "Fruit kept ready for shops, hotels and juice centres."
     },
     {
       "title": "On-Time Delivery",
-      "desc": "Food items delivered when you need them."
+      "desc": "Fruit reaches your shop when you need it."
     }
   ],
   "list": {
-    "title": "Products",
+    "title": "Fruits",
     "slug": "products",
-    "sub": "Food essentials in bulk",
+    "sub": "Fresh fruit in bulk",
     "items": [
       {
-        "icon": "🍚",
-        "title": "Rice",
-        "desc": "Rice in bulk bags for every kitchen."
+        "icon": "🍌",
+        "title": "Banana",
+        "desc": "Ripe bananas in crates for shops and juice centres."
       },
       {
-        "icon": "🌾",
-        "title": "Grains",
-        "desc": "Wheat, jowar and other grains."
+        "icon": "🥭",
+        "title": "Mango",
+        "desc": "Seasonal mangoes in boxes, ready for bulk orders."
       },
       {
-        "icon": "🫘",
-        "title": "Pulses",
-        "desc": "Dal and pulses in bulk packing."
+        "icon": "🍎",
+        "title": "Apple",
+        "desc": "Fresh apples in cartons for retail counters."
       },
       {
-        "icon": "🛢️",
-        "title": "Edible Oil",
-        "desc": "Edible oil in cans and bulk packs."
+        "icon": "🍊",
+        "title": "Orange",
+        "desc": "Juicy oranges and mosambi in crate packing."
       },
       {
-        "icon": "🌶️",
-        "title": "Spices",
-        "desc": "Whole and ground spices."
+        "icon": "🍇",
+        "title": "Grapes",
+        "desc": "Fresh grape bunches packed for shops."
       },
       {
-        "icon": "🧂",
-        "title": "Sugar",
-        "desc": "Sugar in bulk bags."
+        "icon": "🍒",
+        "title": "Pomegranate",
+        "desc": "Pomegranates in boxes for juice and retail."
       },
       {
-        "icon": "🧺",
-        "title": "Food Essentials & More",
-        "desc": "Other daily food items on request."
+        "icon": "🍉",
+        "title": "Seasonal Fruits",
+        "desc": "Watermelon, papaya and other seasonal fruit on request."
       }
     ]
   },
   "contact": {
     "name": "Shree Sai Suppliers",
-    "address": "Shop No. 2, Opposite Kalyanshetti School (Kalyan City High School), Akkalkot-Tuljapur Road, Akkalkot, District Solapur, Maharashtra, Pin Code 413216",
+    "address": "Shop No. 2, Kalyanshetti School, Tuljapur-Akkalkot Road, Akkalkot, District Solapur, Maharashtra, Pin Code 413216",
+    "permanent": "C-3908, Effility City, Chakan-Talegaon Road, Kharabwadi, Pune 410501",
     "phones": [
       {
         "label": "Call",
-        "number": "9175613039"
+        "number": "9108066169"
       }
     ],
-    "whatsapp": "9762619282",
+    "whatsapp": "9108066169",
     "email": ""
   },
   "mark": "SS",
@@ -89,38 +90,38 @@ export const site: Site = {
   "steps": [
     {
       "title": "Share your list",
-      "desc": "Send item names and quantity on call or WhatsApp."
+      "desc": "Send fruit names and quantity on call or WhatsApp."
     },
     {
       "title": "Get today's rates",
-      "desc": "We confirm the rate and packing."
+      "desc": "We confirm the rate and crate size."
     },
     {
       "title": "Delivery to you",
-      "desc": "Your order arrives at your shop or kitchen."
+      "desc": "Your order arrives at your shop."
     }
   ],
-  "domain": "https://shree-sai-food-supply.vercel.app",
+  "domain": "https://shreesaifruits.in",
   "seo": {
-    "title": "Food Supplier in Akkalkot | Rice, Pulses, Oil, Spices | Shree Sai Suppliers",
-    "description": "Bulk supply of rice, grains, pulses, edible oil, spices, sugar and food essentials in Akkalkot, Solapur. Reliable stock and on-time delivery.",
+    "title": "Fruit Supplier in Akkalkot | Banana, Mango, Apple | Shree Sai Suppliers",
+    "description": "Bulk supply of banana, mango, apple, orange, grapes, pomegranate and seasonal fruit in Akkalkot, Solapur. Fresh stock and on-time delivery.",
     "keywords": [
-      "food supplier Akkalkot",
-      "rice supplier Solapur",
-      "pulses wholesale",
-      "edible oil supplier",
-      "spices wholesale Akkalkot",
+      "fruit supplier Akkalkot",
+      "banana wholesale Solapur",
+      "mango supplier",
+      "fresh fruit wholesale",
+      "orange grapes pomegranate",
       "Shree Sai Suppliers"
     ]
   },
   "faqs": [
     {
-      "q": "What do you supply?",
-      "a": "Rice, grains, pulses, edible oil, spices, sugar and other food essentials."
+      "q": "What fruit do you supply?",
+      "a": "Banana, mango, apple, orange, grapes, pomegranate and other seasonal fruit."
     },
     {
       "q": "Can I order in bulk?",
-      "a": "Yes. We supply to shops, hotels, canteens and institutions in bulk packing."
+      "a": "Yes. We supply crates and boxes to shops, hotels, juice centres and institutions."
     },
     {
       "q": "How do I get today's rates?",
@@ -139,7 +140,7 @@ export const nav = [
     "href": "/about-us"
   },
   {
-    "label": "Products",
+    "label": "Fruits",
     "href": "/products"
   },
   {

@@ -9,8 +9,10 @@ export default function AddressBar() {
         <div className="flex items-start gap-4">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#071833] text-accent"><PinIcon className="h-6 w-6" /></span>
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.2em]">Dispatch address</p>
+            <p className="text-xs font-black uppercase tracking-[0.2em]">Shop address</p>
             <p className="mt-1 font-head text-lg font-bold leading-snug">{c.address}</p>
+            <p className="mt-3 text-xs font-black uppercase tracking-[0.2em]">Permanent address</p>
+            <p className="mt-1 font-head text-lg font-bold leading-snug">{c.permanent}</p>
           </div>
         </div>
         <div className="flex flex-wrap gap-3">

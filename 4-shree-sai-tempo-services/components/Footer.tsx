@@ -11,8 +11,8 @@ export default function Footer() {
         <div>
           <p className="text-[11px] font-black uppercase tracking-[0.32em] text-accent">South India fleet</p>
           <p className="mt-3 break-words text-3xl font-black uppercase leading-tight text-white sm:text-4xl">{c.name}</p>
-          <p className="mt-4 max-w-sm">{site.intro}</p>
-          <EnquiryButton className="mt-6 bg-accent px-6 py-3 font-black uppercase tracking-widest text-[#0b1220] transition hover:brightness-95">Book a truck</EnquiryButton>
+          <p className="mx-auto mt-4 max-w-sm md:mx-0">{site.intro}</p>
+          <EnquiryButton className="mt-6 rounded-full bg-accent px-7 py-3 font-black uppercase tracking-wide text-[#0b1220] shadow-md transition hover:brightness-95 active:scale-95">Book a truck</EnquiryButton>
         </div>
         <div>
           <p className="mb-3 text-[11px] font-black uppercase tracking-[0.22em] text-accent">Routes</p>
@@ -22,9 +22,10 @@ export default function Footer() {
         <div>
           <p className="mb-3 text-[11px] font-black uppercase tracking-[0.22em] text-accent">Dispatch</p>
           <ul className="space-y-3">
-            <li className="flex gap-2"><PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{c.address}</li>
-            {c.phones.map((p) => <li key={p.number} className="flex gap-2"><PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><a className="text-lg font-black text-white hover:text-accent" href={`tel:+91${p.number}`}>+91 {p.number}</a></li>)}
-            <li className="flex gap-2"><WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><a className="hover:text-accent" href={`https://wa.me/91${c.whatsapp}`}>+91 {c.whatsapp}</a></li>
+            <li className="mx-auto flex w-full min-w-0 max-w-sm flex-col items-center gap-1 text-center md:mx-0 md:max-w-none md:flex-row md:items-start md:text-left"><PinIcon className="h-4 w-4 shrink-0 text-accent" /><span className="min-w-0 break-words"><span className="block text-[11px] font-black uppercase tracking-[0.16em] text-accent">Shop</span>{c.address}</span></li>
+            <li className="mx-auto flex w-full min-w-0 max-w-sm flex-col items-center gap-1 text-center md:mx-0 md:max-w-none md:flex-row md:items-start md:text-left"><PinIcon className="h-4 w-4 shrink-0 text-accent" /><span className="min-w-0 break-words"><span className="block text-[11px] font-black uppercase tracking-[0.16em] text-accent">Permanent</span>{c.permanent}</span></li>
+            {c.phones.map((p) => <li key={p.number} className="flex items-center justify-center gap-2 md:justify-start"><PhoneIcon className="h-4 w-4 shrink-0 text-accent" /><a className="text-lg font-black text-white hover:text-accent" href={`tel:+91${p.number}`}>+91 {p.number}</a></li>)}
+            <li className="flex items-center justify-center gap-2 md:justify-start"><WhatsAppIcon className="h-4 w-4 shrink-0 text-accent" /><a className="hover:text-accent" href={`https://wa.me/91${c.whatsapp}`}>+91 {c.whatsapp}</a></li>
             {c.email && <li className="flex gap-2"><MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><a className="break-all hover:text-accent" href={`mailto:${c.email}`}>{c.email}</a></li>}
           </ul>
         </div>

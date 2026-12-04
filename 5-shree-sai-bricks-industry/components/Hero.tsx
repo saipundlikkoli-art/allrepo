@@ -18,9 +18,9 @@ export default function Hero() {
           <motion.h1 {...up(0.1)} className="mt-2 max-w-3xl font-head text-3xl font-bold text-[#F8E7D3] sm:text-5xl">{site.banner}</motion.h1>
           <motion.p {...up(0.2)} className="mt-2 max-w-xl text-base text-white/85">{site.intro}</motion.p>
           <motion.div {...up(0.3)} className="mt-4 flex flex-wrap gap-2">
-            <EnquiryButton className="grow bg-accent px-7 py-3.5 font-bold text-primary shadow-lg transition hover:brightness-95 active:scale-95 sm:grow-0">Enquiry Now</EnquiryButton>
-            <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex grow items-center justify-center gap-2 bg-[#25D366] px-6 py-3.5 font-bold text-white sm:grow-0"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
-            <a href={`tel:+91${c.phones[0].number}`} className="flex grow items-center justify-center gap-2 border border-[#F8E7D3]/60 px-6 py-3.5 font-bold text-[#F8E7D3] sm:grow-0"><PhoneIcon className="h-5 w-5" /> Call now</a>
+            <EnquiryButton className="grow rounded-full bg-accent px-7 py-3.5 font-bold text-primary shadow-lg transition hover:brightness-95 active:scale-95 sm:grow-0">Enquiry Now</EnquiryButton>
+            <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex grow items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 font-bold text-white shadow-md sm:grow-0"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
+            <a href={`tel:+91${c.phones[0].number}`} className="flex grow items-center justify-center gap-2 rounded-full border border-[#F8E7D3]/60 px-6 py-3.5 font-bold text-[#F8E7D3] sm:grow-0"><PhoneIcon className="h-5 w-5" /> Call now</a>
           </motion.div>
         </div>
       </div>

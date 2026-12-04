@@ -14,7 +14,7 @@ export default function Home() {
       <Marquee />
       <section className="mx-auto max-w-6xl px-4 py-16 text-center">
         <Reveal>
-          <p className="font-head text-lg italic text-[#8a5a2b]">The godown list</p>
+          <p className="font-head text-lg italic text-[#8a5a2b]">The fruit list</p>
           <h2 className="font-head text-5xl text-primary">{site.list.title}</h2>
           <p className="mx-auto mb-10 mt-3 max-w-xl text-lg text-[#5c4632]">{site.list.sub}</p>
         </Reveal>
@@ -22,7 +22,7 @@ export default function Home() {
       </section>
       <section className="bg-[#f3e6c8]/60 px-4 py-16">
         <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
-          <img src="/images/about.jpg" alt="Rice, oil, spices and sugar for bulk kitchens" className="h-[420px] w-full rounded-[2rem] border-8 border-white object-cover" />
+          <img src="/images/about.jpg" alt="Fresh fruit crates packed for shop delivery" className="h-[420px] w-full rounded-[2rem] border-8 border-white object-cover" />
           <Reveal>
             <h2 className="font-head text-4xl text-primary">About {site.contact.name}</h2>
             <div className="mt-4 space-y-3 text-lg leading-relaxed text-[#4b3a28]">{site.about.map((t) => <p key={t}>{t}</p>)}</div>

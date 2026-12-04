@@ -43,11 +43,11 @@ export default function Navbar() {
           })}
         </nav>
         <div className="z-10 ml-auto flex shrink-0 items-center gap-2">
-          <a href={`tel:+91${c.phones[0].number}`} className="hidden items-center gap-2 border border-accent/50 px-3 py-2 text-sm font-semibold text-accent xl:flex">
+          <a href={`tel:+91${c.phones[0].number}`} className="hidden items-center gap-2 rounded-full border border-accent/50 px-3 py-2 text-sm font-semibold text-accent xl:flex">
             <PhoneIcon className="h-4 w-4" /> +91 {c.phones[0].number}
           </a>
-          <EnquiryButton className="shrink-0 bg-accent px-4 py-2 text-xs font-bold text-primary shadow transition hover:brightness-95 active:scale-95 sm:px-5 sm:py-2.5 sm:text-sm">Enquiry Now</EnquiryButton>
-          <button onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} className="grid h-10 w-10 shrink-0 place-items-center border border-accent/40 lg:hidden">
+          <EnquiryButton className="shrink-0 rounded-full bg-accent px-4 py-2 text-xs font-bold text-primary shadow-md transition hover:brightness-95 active:scale-95 sm:px-5 sm:py-2.5 sm:text-sm">Enquiry Now</EnquiryButton>
+          <button onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-accent/40 lg:hidden">
             <span className="relative block h-3.5 w-5">
               <motion.span className="absolute left-0 top-0 h-0.5 w-5 bg-accent" animate={open ? { y: 6, rotate: 45 } : { y: 0, rotate: 0 }} />
               <motion.span className="absolute left-0 top-[6px] h-0.5 w-5 bg-accent" animate={{ opacity: open ? 0 : 1 }} />
@@ -68,7 +68,7 @@ export default function Navbar() {
             </ul>
             <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 pb-4">
               <a href={`tel:+91${c.phones[0].number}`} className="flex items-center justify-center gap-2 border border-accent/40 py-3 font-semibold text-[#F8E7D3]"><PhoneIcon className="h-4 w-4" /> Call</a>
-              <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 bg-[#25D366] py-3 font-semibold text-white"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
+              <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 font-semibold text-white"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
             </div>
           </motion.nav>
         )}

@@ -18,9 +18,9 @@ export default function Hero() {
         <motion.h1 {...up(0.08)} className="mt-3 max-w-2xl text-3xl font-black uppercase leading-tight sm:text-5xl">{site.banner}</motion.h1>
         <motion.p {...up(0.16)} className="mt-5 max-w-lg text-lg text-white/80">{site.intro}</motion.p>
         <motion.div {...up(0.24)} className="mt-8 flex flex-wrap gap-3">
-          <EnquiryButton className="grow -skew-x-6 bg-accent px-7 py-3.5 font-black uppercase tracking-wide text-[#0b1220] shadow-lg transition hover:brightness-95 active:scale-95 sm:grow-0"><span className="inline-block skew-x-6">Book a truck</span></EnquiryButton>
-          <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex grow items-center justify-center gap-2 bg-[#25D366] px-6 py-3.5 font-bold text-white sm:grow-0"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
-          <a href={`tel:+91${c.phones[0].number}`} className="flex grow items-center justify-center gap-2 border border-white/40 px-6 py-3.5 font-bold sm:grow-0"><PhoneIcon className="h-5 w-5" /> Call now</a>
+          <EnquiryButton className="grow rounded-full bg-accent px-7 py-3.5 font-black uppercase tracking-wide text-[#0b1220] shadow-lg transition hover:brightness-95 active:scale-95 sm:grow-0">Book a truck</EnquiryButton>
+          <a href={`https://wa.me/91${c.whatsapp}`} target="_blank" rel="noreferrer" className="flex grow items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 font-bold text-white sm:grow-0"><WhatsAppIcon className="h-5 w-5" /> WhatsApp</a>
+          <a href={`tel:+91${c.phones[0].number}`} className="flex grow items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3.5 font-bold sm:grow-0"><PhoneIcon className="h-5 w-5" /> Call now</a>
         </motion.div>
         <ul className="mt-6 grid max-w-3xl gap-px bg-accent/40 sm:grid-cols-3">
           {site.highlights.map((h) => (

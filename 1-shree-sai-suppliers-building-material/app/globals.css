@@ -10,7 +10,8 @@ h1, h2 { text-wrap: balance; }
 html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
 body { overflow-x: clip; max-width: 100%; overflow-wrap: break-word; }
 @media (max-width: 767px) {
-  footer ul { width: min(100%, 20rem); margin-inline: auto; text-align: center; }
-  footer li { overflow-wrap: anywhere; justify-content: center; }
+  footer { overflow-x: clip; }
+  footer ul { width: 100%; max-width: 100%; margin-inline: auto; text-align: center; }
+  footer li, footer p, footer a, footer span { overflow-wrap: anywhere; }
 }
 img, svg, video { max-width: 100%; }

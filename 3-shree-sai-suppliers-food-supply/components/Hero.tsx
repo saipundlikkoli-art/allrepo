@@ -12,7 +12,7 @@ export default function Hero() {
     <section className="bg-[#fffaf3] px-4 pb-8 pt-4">
       <div className="mx-auto grid max-w-6xl items-center gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="text-center lg:text-left">
-          <motion.p {...up(0)} className="font-head text-lg italic text-[#8a5a2b]">Wholesale kitchen staples</motion.p>
+          <motion.p {...up(0)} className="font-head text-lg italic text-[#8a5a2b]">Fresh fruit, wholesale</motion.p>
           <motion.h1 {...up(0.1)} className="mt-2 font-head text-3xl font-bold leading-tight text-primary sm:text-4xl md:text-5xl">{site.banner}</motion.h1>
           <motion.p {...up(0.2)} className="mx-auto mt-5 max-w-xl text-lg text-[#4b5563] lg:mx-0">{site.intro}</motion.p>
           <motion.div {...up(0.3)} className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
@@ -22,7 +22,7 @@ export default function Hero() {
           </motion.div>
         </div>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="rounded-[2.5rem] bg-[#f3e6c8] p-3">
-          <img src={heroImg} alt="Rice, pulses, spices and oil ready for bulk supply" className="h-52 w-full rounded-[1.5rem] object-cover sm:h-64 md:h-80" />
+          <img src={heroImg} alt="Crates of fresh banana, mango, apple and grapes" className="h-52 w-full rounded-[1.5rem] object-cover sm:h-64 md:h-80" />
         </motion.div>
       </div>
       <ul className="mx-auto mt-6 grid max-w-6xl gap-3 sm:grid-cols-3">

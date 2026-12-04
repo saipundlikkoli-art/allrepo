@@ -29,7 +29,7 @@ export default function EnquiryForm({ item = "", onSent }: { item?: string; onSe
         </select>
       </label>
       <label className="block text-sm font-semibold">Quantity and details<textarea required rows={3} className={input} value={f.details} onChange={set("details")} /></label>
-      <button className="flex w-full items-center justify-center gap-2 border-2 border-[#5c1c10] bg-primary px-4 py-3 font-bold text-accent transition hover:brightness-110 active:scale-[.98]">
+      <button className="flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#5c1c10] bg-primary px-4 py-3.5 font-bold text-accent shadow-md transition hover:brightness-110 active:scale-[.98]">
         <WhatsAppIcon className="h-5 w-5" /> Send enquiry on WhatsApp
       </button>
       {sent && <p className="text-center text-sm text-slate-600">WhatsApp opened with your message. Press send there to reach us.</p>}

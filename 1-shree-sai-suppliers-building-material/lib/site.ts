@@ -72,14 +72,15 @@ export const site: Site = {
   },
   "contact": {
     "name": "Shree Sai Suppliers",
-    "address": "Shop No. 2, Opposite Kalyanshetti School (Kalyan City High School), Akkalkot-Tuljapur Road, Akkalkot, District Solapur, Maharashtra, Pin Code 413216",
+    "address": "Shop No. 2, Kalyanshetti School, Tuljapur-Akkalkot Road, Akkalkot, District Solapur, Maharashtra, Pin Code 413216",
+    "permanent": "C-3908, Effility City, Chakan-Talegaon Road, Kharabwadi, Pune 410501",
     "phones": [
       {
         "label": "Call",
         "number": "9175613039"
       }
     ],
-    "whatsapp": "9762619282",
+    "whatsapp": "9175613039",
     "email": ""
   },
   "mark": "SS",
@@ -100,7 +101,7 @@ export const site: Site = {
       "desc": "Material is delivered to your construction site."
     }
   ],
-  "domain": "https://shree-sai-building-material.vercel.app",
+  "domain": "https://shreesaisuppliers.com",
   "seo": {
     "title": "Building Material Supplier in Akkalkot | Shree Sai Suppliers",
     "description": "Shree Sai Suppliers supplies cement, bricks, TMT steel, sand, aggregate, tiles, pipes and hardware in bulk in Akkalkot, Solapur. Call or WhatsApp for a quote.",

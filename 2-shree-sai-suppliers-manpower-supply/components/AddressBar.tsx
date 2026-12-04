@@ -8,8 +8,10 @@ export default function AddressBar() {
       <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
         <div className="rounded-[1.5rem] bg-white p-5 shadow-sm">
           <PinIcon className="h-6 w-6 text-accent" />
-          <p className="mt-3 text-sm font-semibold text-slate-500">Office</p>
+          <p className="mt-3 text-sm font-semibold text-slate-500">Shop address</p>
           <p className="mt-1 font-semibold leading-snug text-primary">{c.address}</p>
+          <p className="mt-3 text-sm font-semibold text-slate-500">Permanent address</p>
+          <p className="mt-1 font-semibold leading-snug text-primary">{c.permanent}</p>
         </div>
         <a href={`tel:+91${c.phones[0].number}`} className="rounded-[1.5rem] bg-primary p-5 text-white shadow-sm">
           <PhoneIcon className="h-6 w-6 text-accent" />

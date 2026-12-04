@@ -10,7 +10,7 @@ export default function About() {
     <>
       <PageHeader title="About Us" sub={`${site.contact.name}: ${site.short}`} />
       <section className="mx-auto max-w-3xl px-4 py-14 text-center">
-        <img src="/images/about.jpg" alt="Bulk food staples" className="mx-auto h-72 w-full rounded-[2rem] object-cover" />
+        <img src="/images/about.jpg" alt="Fresh fruit packed in crates" className="mx-auto h-72 w-full rounded-[2rem] object-cover" />
         <div className="mt-8 space-y-4 font-head text-xl leading-relaxed text-[#4b3a28]">
           {site.about.map((t) => <Reveal key={t}><p>{t}</p></Reveal>)}
           <Reveal><p className="italic text-[#8a5a2b]">{site.area}</p></Reveal>
