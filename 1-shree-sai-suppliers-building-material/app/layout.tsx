@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import AddressBar from "@/components/AddressBar";
 import FloatingButtons from "@/components/FloatingButtons";
 import EnquiryProvider from "@/components/EnquiryProvider";
+import Maintenance from "@/components/Maintenance";
 import { underMaintenance } from "@/lib/preview";
 
 const c = site.contact;
@@ -38,8 +39,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   if (underMaintenance) {
     return (
       <html lang="en">
-        <body style={vars} className="grid min-h-screen place-items-center bg-[#f3efe6] px-6 text-center text-[#071833]">
-          <p className="font-head text-3xl font-black uppercase tracking-wide sm:text-5xl">Under maintenance</p>
+        <body style={vars} className="grid min-h-screen place-items-center bg-soft px-6 text-center">
+          <Maintenance />
         </body>
       </html>
     );
