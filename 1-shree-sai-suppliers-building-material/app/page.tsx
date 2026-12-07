@@ -8,6 +8,7 @@ import { Reveal } from "@/components/Motion";
 import EnquiryButton from "@/components/EnquiryButton";
 import { PinIcon } from "@/components/Icons";
 import { onlyHome } from "@/lib/preview";
+import ManagingDirector from "@/components/ManagingDirector";
 
 export default function Home() {
   return (
@@ -34,6 +35,7 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+      <ManagingDirector />
       <section className="bg-[#071833] text-white">
         <div className="mx-auto max-w-6xl px-4 py-12">
           <h3 className="text-xs font-black uppercase tracking-[0.22em] text-accent">How a load is booked</h3>

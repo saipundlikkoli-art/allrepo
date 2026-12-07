@@ -12,7 +12,7 @@ export default function Hero() {
     <section className="bg-white text-[#1c1917]">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 md:grid-cols-2 md:py-12">
         <div>
-          <motion.p {...up(0)} className="text-xs font-bold uppercase tracking-[0.22em] text-accent">Yard supply · {site.area}</motion.p>
+          <motion.p {...up(0)} className="text-xs font-bold uppercase tracking-[0.22em] text-accent">Branches · {site.area}</motion.p>
           <motion.h1 {...up(0.1)} className="mt-3 max-w-xl text-3xl font-black uppercase leading-[1.1] text-[#1c1917] sm:text-4xl md:text-5xl">{site.banner}</motion.h1>
           <motion.p {...up(0.2)} className="mt-3 max-w-xl text-base text-[#44403c] md:text-lg">{site.intro}</motion.p>
           <motion.div {...up(0.3)} className="mt-5 flex flex-wrap gap-2">

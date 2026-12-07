@@ -9,6 +9,8 @@ const byTitle: Record<string, string> = {
   Tiles: "/images/tiles.jpg",
   "Pipes & Fittings": "/images/pipes.jpg",
   "Hardware & More": "/images/hardware.jpg",
+  Coal: "/images/coal.jpg",
+  "Fly Ash": "/images/fly-ash.jpg",
 };
 
 export function imageFor(title: string) {

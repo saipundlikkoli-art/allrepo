@@ -67,6 +67,16 @@ export const site: Site = {
         "icon": "🛠️",
         "title": "Hardware & More",
         "desc": "Tools and hardware to finish the job."
+      },
+      {
+        "icon": "⚫",
+        "title": "Coal",
+        "desc": "Coal supplied in bulk for industrial and kiln use."
+      },
+      {
+        "icon": "🌫️",
+        "title": "Fly Ash",
+        "desc": "Fly ash for bricks, blocks and concrete work."
       }
     ]
   },
@@ -86,7 +96,7 @@ export const site: Site = {
   "mark": "SS",
   "pattern": "grid",
   "hero": "split",
-  "area": "Akkalkot, Solapur district and nearby areas",
+  "area": "Pune, Akkalkot, Sangola, Satara & Karad",
   "steps": [
     {
       "title": "Send your list",
@@ -125,7 +135,7 @@ export const site: Site = {
     },
     {
       "q": "Which areas do you serve?",
-      "a": "We serve Akkalkot, Solapur district and nearby areas."
+      "a": "We have branches in Pune, Akkalkot, Sangola, Satara and Karad, and supply to nearby areas."
     }
   ]
 };
